@@ -8,7 +8,7 @@ cask "7m" do
   homepage "https://github.com/baol/7m"
 
   depends_on arch: :arm64
-  depends_on macos: :big_sur
+  depends_on :macos
 
   app "7m.app"
 
