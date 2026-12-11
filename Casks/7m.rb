@@ -8,15 +8,16 @@ cask "7m" do
   homepage "https://github.com/baol/7m"
 
   depends_on arch: :arm64
-  depends_on macos: ">= :big_sur"
+  depends_on macos: :big_sur
 
   app "7m.app"
 
-  # The app is not signed with an Apple Developer ID; without this macOS refuses to open it.
-  postflight do
-    system_command "/usr/bin/xattr",
-                   args: ["-dr", "com.apple.quarantine", "#{appdir}/7m.app"]
-  end
-
   zap trash: "~/Library/Application Support/7m"
+
+  caveats <<~EOS
+    7m is not signed with an Apple Developer ID, so macOS blocks its first start.
+    To allow it, run:
+      xattr -dr com.apple.quarantine "#{appdir}/7m.app"
+    or try to open it once, then use System Settings > Privacy & Security > Open Anyway.
+  EOS
 end
